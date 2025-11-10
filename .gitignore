@@ -1,15 +1,43 @@
-# Remix compiler artifacts
-**/artifacts/
-**/artifacts/**
+# Foundry
+cache/
+out/
+broadcast/
+lcov.info
+coverage/
 
-# Remix plugin state folders
-deps/
-states/
-
-# Debug info
-*.dbg.json
-*.tsbuildinfo
-
-# Optional
+# Environment
 .env
 .env.local
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Build artifacts
+artifacts/
+typechain/
+deployments/
+
+# Test artifacts
+.gas-snapshot
+
+# Sensitive data
+*.key
+*.pem
+secrets.json
