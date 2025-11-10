@@ -1,28 +1,28 @@
 # KipuBankV3 - DeFi Multi-Token Vault with Uniswap V2 Integration
 
-## 📋 Descripción del Proyecto
+## 📋 Project Description
 
-KipuBankV3 es una evolución del protocolo KipuBankV2 que integra Uniswap V2 para permitir depósitos de cualquier token ERC20 con conversión automática a USDC. El protocolo mantiene todas las características de seguridad y funcionalidad de V2 mientras expande significativamente las capacidades de depósito.
+KipuBankV3 is an evolution of the KipuBankV2 protocol that integrates Uniswap V2 to allow deposits of any ERC20 token with automatic conversion to USDC. The protocol maintains all security features and functionality from V2 while significantly expanding deposit capabilities.
 
-### Mejoras Principales vs V2
+### Main Improvements vs V2
 
-1. **Soporte Multi-Token Universal**: Acepta cualquier token con liquidez en Uniswap V2
-2. **Conversión Automática a USDC**: Todos los depósitos se convierten automáticamente a USDC
-3. **Contabilidad Simplificada**: Un solo balance en USDC por usuario
-4. **Integración DeFi**: Aprovecha la liquidez de Uniswap V2 para swaps sin intermediarios
-5. **Bank Cap Post-Swap**: El límite del banco se valida después de ejecutar el swap
+1. **Universal Multi-Token Support**: Accepts any token with liquidity on Uniswap V2
+2. **Automatic Conversion to USDC**: All deposits are automatically converted to USDC
+3. **Simplified Accounting**: Single USDC balance per user
+4. **DeFi Integration**: Leverages Uniswap V2 liquidity for swaps without intermediaries
+5. **Post-Swap Bank Cap**: Bank limit is validated after executing the swap
 
-### ¿Por Qué Estas Mejoras?
+### Why These Improvements?
 
-**Simplificación Operativa**: Al convertir todo a USDC, eliminamos la complejidad de manejar múltiples oráculos de precios y contabilidad multi-token. Esto reduce vectores de ataque y simplifica auditorías.
+**Operational Simplification**: By converting everything to USDC, we eliminate the complexity of managing multiple price oracles and multi-token accounting. This reduces attack vectors and simplifies audits.
 
-**Experiencia de Usuario**: Los usuarios pueden depositar sus tokens preferidos sin preocuparse por conversiones manuales. El protocolo maneja toda la complejidad de routing y swapping.
+**User Experience**: Users can deposit their preferred tokens without worrying about manual conversions. The protocol handles all the complexity of routing and swapping.
 
-**Composabilidad DeFi**: Integrar Uniswap V2 demuestra la composabilidad de protocolos DeFi, permitiendo que KipuBank aproveche la liquidez existente en el ecosistema.
+**DeFi Composability**: Integrating Uniswap V2 demonstrates DeFi protocol composability, allowing KipuBank to leverage existing liquidity in the ecosystem.
 
-**Gas Efficiency**: Aunque hay un costo de swap, consolidar todo en USDC hace que las operaciones posteriores (retiros, cálculos de límites) sean más eficientes en gas.
+**Gas Efficiency**: Although there's a swap cost, consolidating everything in USDC makes subsequent operations (withdrawals, limit calculations) more gas-efficient.
 
-## 🏗️ Arquitectura del Sistema
+## 🏗️ System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -48,118 +48,118 @@ KipuBankV3 es una evolución del protocolo KipuBankV2 que integra Uniswap V2 par
          └────────────────┘
 ```
 
-### Flujo de Depósito
+### Deposit Flow
 
-1. **Usuario deposita Token X**
-2. **Contrato recibe Token X**
-3. **Contrato aprueba Router de Uniswap**
-4. **Router ejecuta swap: Token X → USDC**
-5. **Contrato valida Bank Cap**
-6. **Balance del usuario se actualiza en USDC**
+1. **User deposits Token X**
+2. **Contract receives Token X**
+3. **Contract approves Uniswap Router**
+4. **Router executes swap: Token X → USDC**
+5. **Contract validates Bank Cap**
+6. **User balance is updated in USDC**
 
-## 🔐 Características de Seguridad
+## 🔐 Security Features
 
-### Patrones de Seguridad Implementados
+### Implemented Security Patterns
 
-1. **ReentrancyGuard**: Protección en todas las funciones externas que modifican estado
-2. **Checks-Effects-Interactions (CEI)**: Orden correcto de operaciones para prevenir ataques
-3. **PULL Pattern**: Sistema de retiro en dos pasos para máxima seguridad
-4. **Access Control**: Roles separados para diferentes niveles de permisos
-5. **Pausable**: Capacidad de pausar el contrato en emergencias
-6. **SafeERC20**: Uso de SafeERC20 para todas las transferencias de tokens
-7. **Minimal Approvals**: Aprobaciones limitadas al monto exacto y limpiadas después del uso
+1. **ReentrancyGuard**: Protection on all external state-modifying functions
+2. **Checks-Effects-Interactions (CEI)**: Correct operation order to prevent attacks
+3. **PULL Pattern**: Two-step withdrawal system for maximum security
+4. **Access Control**: Separate roles for different permission levels
+5. **Pausable**: Ability to pause the contract in emergencies
+6. **SafeERC20**: Use of SafeERC20 for all token transfers
+7. **Minimal Approvals**: Approvals limited to exact amount and cleared after use
 
-### Validaciones Implementadas
+### Implemented Validations
 
-- **Slippage Protection**: Tolerancia configurable de slippage (máx 5%)
-- **Bank Cap Validation**: Verificación después de swaps
-- **Withdrawal Limits**: Límite por transacción en USD
-- **Zero Amount Checks**: Validación de montos positivos
-- **Price Feed Staleness**: Validación de precios recientes (máx 1 hora)
+- **Slippage Protection**: Configurable slippage tolerance (max 5%)
+- **Bank Cap Validation**: Verification after swaps
+- **Withdrawal Limits**: Per-transaction limit in USD
+- **Zero Amount Checks**: Positive amount validation
+- **Price Feed Staleness**: Recent price validation (max 1 hour)
 
-## 📝 Decisiones de Diseño
+## 📝 Design Decisions
 
-### 1. Todo en USDC
+### 1. Everything in USDC
 
-**Decisión**: Convertir todos los depósitos a USDC y mantener un solo balance por usuario.
+**Decision**: Convert all deposits to USDC and maintain a single balance per user.
 
-**Razón**: 
-- Simplifica la contabilidad
-- Elimina necesidad de múltiples oráculos
-- Reduce superficie de ataque
-- Facilita cálculos de límites
+**Reason**: 
+- Simplifies accounting
+- Eliminates need for multiple oracles
+- Reduces attack surface
+- Facilitates limit calculations
 
 **Trade-off**: 
-- Costo de gas adicional por swaps
-- Dependencia de liquidez de Uniswap
+- Additional gas cost for swaps
+- Dependency on Uniswap liquidity
 
-### 2. Slippage Configurable
+### 2. Configurable Slippage
 
-**Decisión**: Permitir al admin ajustar el slippage tolerance (max 5%).
+**Decision**: Allow admin to adjust slippage tolerance (max 5%).
 
-**Razón**:
-- Flexibilidad ante condiciones de mercado variables
-- Balance entre protección y tasa de éxito de transacciones
-
-**Trade-off**:
-- Mayor slippage = mayor pérdida potencial por swap
-- Menor slippage = mayor probabilidad de fallos
-
-### 3. Bank Cap Post-Swap
-
-**Decisión**: Validar bank cap después de ejecutar el swap.
-
-**Razón**:
-- Garantiza que el límite se respeta con el valor real recibido
-- Previene over-deposits debido a fluctuaciones de precio durante el swap
+**Reason**:
+- Flexibility for variable market conditions
+- Balance between protection and transaction success rate
 
 **Trade-off**:
-- El usuario puede perder gas si el swap excede el cap
-- Alternativa sería estimar pre-swap, pero sería menos preciso
+- Higher slippage = greater potential loss per swap
+- Lower slippage = higher probability of failures
 
-### 4. Sin Conversión de Vuelta
+### 3. Post-Swap Bank Cap
 
-**Decisión**: Los retiros son siempre en USDC, no se convierte de vuelta al token original.
+**Decision**: Validate bank cap after executing the swap.
 
-**Razón**:
-- Simplifica el código
-- Evita costos adicionales de swap
-- USDC es un stablecoin ampliamente aceptado
+**Reason**:
+- Guarantees the limit is respected with the actual value received
+- Prevents over-deposits due to price fluctuations during swap
 
 **Trade-off**:
-- Usuario debe hacer swap manual si quiere otro token
-- Menos flexible que V2
+- User may lose gas if swap exceeds cap
+- Alternative would be pre-swap estimation, but less accurate
 
-## 🚀 Instalación y Setup
+### 4. No Reverse Conversion
 
-### Requisitos Previos
+**Decision**: Withdrawals are always in USDC, no conversion back to original token.
+
+**Reason**:
+- Simplifies code
+- Avoids additional swap costs
+- USDC is a widely accepted stablecoin
+
+**Trade-off**:
+- User must manually swap if they want another token
+- Less flexible than V2
+
+## 🚀 Installation and Setup
+
+### Prerequisites
 
 ```bash
-# Instalar Foundry
+# Install Foundry
 curl -L https://foundry.paradigm.xyz | bash
 foundryup
 
-# Verificar instalación
+# Verify installation
 forge --version
 ```
 
-### Instalación del Proyecto
+### Project Installation
 
 ```bash
-# Clonar repositorio
-git clone <tu-repo-url>
+# Clone repository
+git clone <your-repo-url>
 cd kipubank-v3
 
-# Instalar dependencias
+# Install dependencies
 forge install
 
-# Compilar contratos
+# Compile contracts
 forge build
 ```
 
-### Configuración de Variables de Entorno
+### Environment Variables Configuration
 
-Crear archivo `.env`:
+Create `.env` file:
 
 ```bash
 MAINNET_RPC_URL=https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY
@@ -169,28 +169,28 @@ PRIVATE_KEY=your_private_key_for_deployment
 
 ## 🧪 Testing
 
-### Ejecutar Tests
+### Run Tests
 
 ```bash
-# Tests completos
+# Complete tests
 forge test
 
-# Tests con verbosidad
+# Tests with verbosity
 forge test -vvv
 
-# Test específico
+# Specific test
 forge test --match-test test_DepositETH -vvv
 
-# Tests con coverage
+# Tests with coverage
 forge coverage
 
-# Coverage detallado
+# Detailed coverage
 forge coverage --report lcov
 ```
 
-### Resultados Esperados de Coverage
+### Expected Coverage Results
 
-El proyecto alcanza **>50% de cobertura** según requerimientos:
+The project achieves **>50% coverage** according to requirements:
 
 ```
 ┌─────────────────────┬─────────────┬────────────┬────────────┬────────────┐
@@ -200,32 +200,32 @@ El proyecto alcanza **>50% de cobertura** según requerimientos:
 └─────────────────────┴─────────────┴────────────┴────────────┴────────────┘
 ```
 
-### Tests Incluidos
+### Included Tests
 
-- ✅ Constructor y configuración inicial
-- ✅ Depósitos de ETH con swap a USDC
-- ✅ Depósitos directos de USDC
-- ✅ Depósitos de tokens ERC20 con swap
-- ✅ Sistema de retiros en dos pasos
-- ✅ Validación de Bank Cap
-- ✅ Funciones administrativas (pause, slippage)
-- ✅ Tests de múltiples usuarios
+- ✅ Constructor and initial configuration
+- ✅ ETH deposits with swap to USDC
+- ✅ Direct USDC deposits
+- ✅ ERC20 token deposits with swap
+- ✅ Two-step withdrawal system
+- ✅ Bank Cap validation
+- ✅ Administrative functions (pause, slippage)
+- ✅ Multi-user tests
 - ✅ Fuzz testing
-- ✅ Tests de edge cases
+- ✅ Edge case tests
 
 ## 🌐 Deployment
 
-### Deploy en Fork Local
+### Deploy on Local Fork
 
 ```bash
-# Iniciar Anvil con fork de Mainnet
+# Start Anvil with Mainnet fork
 anvil --fork-url $MAINNET_RPC_URL
 
-# En otra terminal, deployar
+# In another terminal, deploy
 forge script script/DeployKipuBankV3.s.sol --rpc-url http://localhost:8545 --broadcast
 ```
 
-### Deploy en Testnet
+### Deploy on Testnet
 
 ```bash
 # Sepolia
@@ -236,7 +236,7 @@ forge script script/DeployKipuBankV3.s.sol \
   --etherscan-api-key $ETHERSCAN_API_KEY
 ```
 
-### Verificación en Etherscan
+### Etherscan Verification
 
 ```bash
 forge verify-contract \
@@ -247,115 +247,115 @@ forge verify-contract \
   src/KipuBankV3.sol:KipuBankV3
 ```
 
-## 📖 Interacción con el Contrato
+## 📖 Contract Interaction
 
-### Usando Cast (Foundry)
+### Using Cast (Foundry)
 
 ```bash
-# Depositar ETH
+# Deposit ETH
 cast send <CONTRACT_ADDRESS> "depositETH()" --value 1ether --private-key $PRIVATE_KEY
 
-# Depositar USDC (requiere aprobación previa)
+# Deposit USDC (requires prior approval)
 cast send <USDC_ADDRESS> "approve(address,uint256)" <CONTRACT_ADDRESS> 1000000000 --private-key $PRIVATE_KEY
 cast send <CONTRACT_ADDRESS> "depositUSDC(uint256)" 1000000000 --private-key $PRIVATE_KEY
 
-# Ver balance
+# View balance
 cast call <CONTRACT_ADDRESS> "getVaultBalance(address)(uint256,uint256)" <USER_ADDRESS>
 
-# Solicitar retiro
+# Request withdrawal
 cast send <CONTRACT_ADDRESS> "withdraw(uint256)" 500000000 --private-key $PRIVATE_KEY
 
-# Reclamar retiro
+# Claim withdrawal
 cast send <CONTRACT_ADDRESS> "claimWithdrawal()" --private-key $PRIVATE_KEY
 ```
 
-### Integración Frontend
+### Frontend Integration
 
 ```javascript
-// Depositar ETH
+// Deposit ETH
 await contract.depositETH({ value: ethers.parseEther("1.0") });
 
-// Depositar USDC
+// Deposit USDC
 await usdcContract.approve(contractAddress, amount);
 await contract.depositUSDC(amount);
 
-// Depositar otro token (ej: DAI)
+// Deposit another token (e.g., DAI)
 await daiContract.approve(contractAddress, amount);
 await contract.depositToken(daiAddress, amount);
 
-// Ver balance
+// View balance
 const [deposited, pending] = await contract.getVaultBalance(userAddress);
 
-// Retiro en dos pasos
+// Two-step withdrawal
 await contract.withdraw(amount);
 await contract.claimWithdrawal();
 ```
 
-## 🔍 Análisis de Amenazas
+## 🔍 Threat Analysis
 
-### Vulnerabilidades Identificadas
+### Identified Vulnerabilities
 
-1. **Slippage en Swaps**
-   - **Riesgo**: Pérdida de valor debido a movimientos de precio durante swap
-   - **Mitigación**: Slippage tolerance configurable, max 5%
-   - **Estado**: ✅ Mitigado
+1. **Slippage in Swaps**
+   - **Risk**: Value loss due to price movements during swap
+   - **Mitigation**: Configurable slippage tolerance, max 5%
+   - **Status**: ✅ Mitigated
 
-2. **Frontrunning en Swaps**
-   - **Riesgo**: MEV bots pueden frontrun swaps grandes
-   - **Mitigación**: Uso de deadline en Uniswap, slippage protection
-   - **Estado**: ⚠️ Parcialmente mitigado (inherente a DEXs públicos)
+2. **Frontrunning in Swaps**
+   - **Risk**: MEV bots can frontrun large swaps
+   - **Mitigation**: Use of deadline in Uniswap, slippage protection
+   - **Status**: ⚠️ Partially mitigated (inherent to public DEXs)
 
-3. **Liquidez Insuficiente en Uniswap**
-   - **Riesgo**: Swap puede fallar si no hay liquidez
-   - **Mitigación**: Reverts automáticos, usuario debe intentar con menor monto
-   - **Estado**: ⚠️ Limitación del diseño
+3. **Insufficient Liquidity in Uniswap**
+   - **Risk**: Swap can fail if there's no liquidity
+   - **Mitigation**: Automatic reverts, user must try with lower amount
+   - **Status**: ⚠️ Design limitation
 
-4. **Dependencia de Oráculos**
-   - **Riesgo**: Precio manipulado de Chainlink
-   - **Mitigación**: Validación de staleness, múltiples checks
-   - **Estado**: ✅ Mitigado
+4. **Oracle Dependency**
+   - **Risk**: Manipulated Chainlink price
+   - **Mitigation**: Staleness validation, multiple checks
+   - **Status**: ✅ Mitigated
 
-### Pasos Faltantes para Producción
+### Missing Steps for Production
 
-1. **Auditoría Profesional**: Contrato requiere auditoría completa
-2. **Tests de Integración**: Más tests con tokens reales y edge cases
-3. **Gas Optimization**: Análisis y optimización de costos de gas
-4. **MEV Protection**: Implementar Flashbots u otra protección MEV
-5. **Emergency Procedures**: Documentar procedimientos de emergencia
-6. **Multi-sig Admin**: Usar multi-sig para funciones administrativas
-7. **Timelock**: Agregar timelock para cambios críticos
-8. **Rate Limiting**: Implementar límites por usuario/tiempo
-9. **Circuit Breakers**: Pausas automáticas en condiciones anómalas
-10. **Insurance Fund**: Fondo de seguro para cubrir pérdidas inesperadas
+1. **Professional Audit**: Contract requires complete audit
+2. **Integration Tests**: More tests with real tokens and edge cases
+3. **Gas Optimization**: Analysis and optimization of gas costs
+4. **MEV Protection**: Implement Flashbots or other MEV protection
+5. **Emergency Procedures**: Document emergency procedures
+6. **Multi-sig Admin**: Use multi-sig for administrative functions
+7. **Timelock**: Add timelock for critical changes
+8. **Rate Limiting**: Implement per-user/time limits
+9. **Circuit Breakers**: Automatic pauses in anomalous conditions
+10. **Insurance Fund**: Insurance fund to cover unexpected losses
 
-### Métodos de Prueba Utilizados
+### Testing Methods Used
 
-1. **Unit Testing**: Tests individuales de cada función
-2. **Integration Testing**: Tests de flujos completos
-3. **Fuzz Testing**: Tests con inputs aleatorios
-4. **Fork Testing**: Tests en fork de mainnet con datos reales
-5. **Coverage Analysis**: Medición de cobertura de código
-6. **Manual Review**: Revisión manual de código y lógica
+1. **Unit Testing**: Individual tests for each function
+2. **Integration Testing**: Complete flow tests
+3. **Fuzz Testing**: Tests with random inputs
+4. **Fork Testing**: Tests on mainnet fork with real data
+5. **Coverage Analysis**: Code coverage measurement
+6. **Manual Review**: Manual code and logic review
 
-## 📊 Métricas del Proyecto
+## 📊 Project Metrics
 
-- **Líneas de Código**: ~500 (contrato principal)
-- **Funciones Públicas**: 12
-- **Funciones Internas**: 4
+- **Lines of Code**: ~500 (main contract)
+- **Public Functions**: 12
+- **Internal Functions**: 4
 - **Tests**: 30+
-- **Coverage**: >85% líneas, >70% branches
-- **Gas por Depósito ETH**: ~150k-200k gas
-- **Gas por Depósito Token**: ~200k-250k gas
+- **Coverage**: >85% lines, >70% branches
+- **Gas per ETH Deposit**: ~150k-200k gas
+- **Gas per Token Deposit**: ~200k-250k gas
 
-## 🤝 Contribuciones
+## 🤝 Contributions
 
-Este proyecto fue desarrollado como parte del TP4 del curso de Smart Contracts.
+This project was developed as part of TP4 of the Smart Contracts course.
 
-## 📄 Licencia
+## 📄 License
 
 MIT License
 
-## 🔗 Enlaces Útiles
+## 🔗 Useful Links
 
 - [Foundry Book](https://book.getfoundry.sh/)
 - [Uniswap V2 Docs](https://docs.uniswap.org/contracts/v2/overview)
@@ -364,4 +364,4 @@ MIT License
 
 ## ⚠️ Disclaimer
 
-Este contrato es para fines educativos. No usar en producción sin auditoría profesional completa.
+This contract is for educational purposes. Do not use in production without a complete professional audit.

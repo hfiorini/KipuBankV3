@@ -13,7 +13,7 @@ import {IUniswapV2Router02} from "@uniswap/v2-periphery/contracts/interfaces/IUn
 
 /**
  * @title KipuBankV3
- * @author Tu Nombre
+ * @author Hernan Fiorini
  * @notice Advanced DeFi multi-token vault with Uniswap V2 integration for automatic token swaps to USDC
  * @dev Extends KipuBankV2 functionality by adding automatic token swapping capabilities
  * 

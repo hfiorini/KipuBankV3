@@ -5,15 +5,15 @@ import {Script, console} from "forge-std/Script.sol";
 import {KipuBankV3} from "../src/KipuBankV3.sol";
 
 /**
- * @title DeployKipuBankV3
- * @notice Deployment script for KipuBankV3 contract
- * @dev Use with: forge script script/DeployKipuBankV3.s.sol --rpc-url <RPC> --broadcast
+ * @title DeployKipuBankV3Sepolia
+ * @notice Deployment script for KipuBankV3 on Sepolia testnet
+ * @dev Use with: forge script script/DeployKipuBankV3Sepolia.s.sol --rpc-url $SEPOLIA_RPC_URL --broadcast --verify
  */
-contract DeployKipuBankV3 is Script {
-    // Mainnet addresses
-    address constant USDC = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48;
-    address constant UNISWAP_ROUTER = 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D;
-    address constant ETH_USD_PRICE_FEED = 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419;
+contract DeployKipuBankV3Sepolia is Script {
+    // Sepolia addresses
+    address constant USDC = 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238; // Sepolia USDC
+    address constant UNISWAP_ROUTER = 0xC532a74256D3Db42D0Bf7a0400fEFDbad7694008; // Sepolia Uniswap V2 Router
+    address constant ETH_USD_PRICE_FEED = 0x694AA1769357215DE4FAC081bf1f309aDC325306; // Sepolia ETH/USD Feed
 
     // Deployment parameters
     uint256 constant WITHDRAWAL_LIMIT = 10_000 * 1e6; // 10,000 USDC
@@ -21,11 +21,16 @@ contract DeployKipuBankV3 is Script {
 
     function run() external returns (KipuBankV3) {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+        address deployer = vm.addr(deployerPrivateKey);
         
-        vm.startBroadcast(deployerPrivateKey);
+        console.log("===========================================");
+        console.log("Deploying KipuBankV3 to Sepolia Testnet...");
+        console.log("===========================================");
+        console.log("Deployer:", deployer);
+        console.log("Balance:", deployer.balance / 1e18, "ETH");
+        console.log("");
 
-        console.log("Deploying KipuBankV3...");
-        console.log("Deployer:", vm.addr(deployerPrivateKey));
+        vm.startBroadcast(deployerPrivateKey);
 
         KipuBankV3 bank = new KipuBankV3(
             WITHDRAWAL_LIMIT,
@@ -35,14 +40,23 @@ contract DeployKipuBankV3 is Script {
             USDC
         );
 
-        console.log("KipuBankV3 deployed at:", address(bank));
-        console.log("Withdrawal Limit:", WITHDRAWAL_LIMIT);
-        console.log("Bank Cap:", BANK_CAP);
-        console.log("USDC:", USDC);
-        console.log("Uniswap Router:", UNISWAP_ROUTER);
-        console.log("ETH/USD Price Feed:", ETH_USD_PRICE_FEED);
-
         vm.stopBroadcast();
+
+        console.log("===========================================");
+        console.log("Deployment Successful!");
+        console.log("===========================================");
+        console.log("KipuBankV3 address:", address(bank));
+        console.log("Withdrawal Limit:", WITHDRAWAL_LIMIT / 1e6, "USDC");
+        console.log("Bank Cap:", BANK_CAP / 1e6, "USDC");
+        console.log("");
+        console.log("Contract Addresses:");
+        console.log("- USDC:", USDC);
+        console.log("- Uniswap Router:", UNISWAP_ROUTER);
+        console.log("- ETH/USD Price Feed:", ETH_USD_PRICE_FEED);
+        console.log("");
+        console.log("Etherscan URL:");
+        console.log("https://sepolia.etherscan.io/address/", address(bank));
+        console.log("===========================================");
 
         return bank;
     }
